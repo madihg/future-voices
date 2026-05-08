@@ -1,0 +1,165 @@
+/* Cargo Fonts - matching oulipo.xyz */
+@font-face {
+  font-display: block;
+  font-family: "Standard";
+  src: url("https://type.cargo.site/files/Standard-Book.woff") format("woff");
+  font-style: normal;
+  font-weight: normal;
+}
+@font-face {
+  font-display: block;
+  font-family: "Standard";
+  src: url("https://type.cargo.site/files/Standard-Bold.woff") format("woff");
+  font-style: normal;
+  font-weight: bold;
+}
+@font-face {
+  font-display: block;
+  font-family: "Terminal Grotesque";
+  src: url("https://type.cargo.site/files/TerminalGrotesque.woff")
+    format("woff");
+  font-style: normal;
+  font-weight: normal;
+}
+@font-face {
+  font-display: block;
+  font-family: "Diatype Variable";
+  src: url("https://type.cargo.site/files/Cargo-DiatypePlusVariable.woff2")
+    format("woff2-variations");
+  font-style: normal;
+  font-weight: 200 1000;
+}
+@font-face {
+  font-display: block;
+  font-family: "Diatype Mono Variable";
+  src: url("https://type.cargo.site/files/Cargo-DiatypePlusVariable.woff2")
+    format("woff2-variations");
+  font-style: normal;
+  font-weight: 200 700;
+}
+
+/* Oulipo brand variables */
+:root {
+  --background: #ffffff;
+  --text-primary: rgba(0, 0, 0, 0.85);
+  --text-hover: rgba(0, 0, 0, 0.7);
+  --text-secondary: rgba(0, 0, 0, 0.6);
+  --text-tertiary: rgba(0, 0, 0, 0.5);
+  --text-hint: rgba(0, 0, 0, 0.4);
+  --border: rgba(0, 0, 0, 0.75);
+  --border-light: rgba(0, 0, 0, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: "Standard", sans-serif;
+  font-size: 1.06rem;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+a:hover {
+  opacity: 0.7;
+}
+
+hr {
+  height: 1px;
+  background: var(--border);
+  border: none;
+  margin: 2rem 0;
+}
+
+/* Hero typewriter */
+.hero-cursor {
+  display: inline-block;
+  width: 0.6ch;
+  margin-left: 0.05em;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+  vertical-align: baseline;
+  height: 0.85em;
+  transform: translateY(0.05em);
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Voice card hover - color drift */
+.voice-card {
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.4s ease;
+}
+.voice-card:hover {
+  transform: translateY(-4px);
+}
+.voice-card .voice-number {
+  transition: color 0.3s ease;
+}
+.voice-card:hover .voice-number {
+  color: var(--voice-color, var(--text-primary));
+}
+.voice-card .voice-arrow {
+  transition: transform 0.3s ease;
+  display: inline-block;
+}
+.voice-card:hover .voice-arrow {
+  transform: translateX(4px);
+}
+
+/* Chat page: sidebar visible on desktop, hidden on mobile */
+.chat-sidebar {
+  display: flex;
+}
+.chat-mobile-selector {
+  display: none;
+}
+@media (max-width: 768px) {
+  .chat-sidebar {
+    display: none !important;
+  }
+  .chat-mobile-selector {
+    display: flex !important;
+    align-items: center;
+  }
+}
+
+/* Landing-page responsive grid */
+.voice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+@media (max-width: 720px) {
+  .voice-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Hero scaling */
+.hero-question {
+  font-family: "Terminal Grotesque", "Diatype Variable", sans-serif;
+  font-size: clamp(2.4rem, 7vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
